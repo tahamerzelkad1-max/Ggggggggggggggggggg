@@ -1,0 +1,228 @@
+{
+  "entities": {
+    "AdminEntry": {
+      "title": "AdminEntry",
+      "description": "Explicitly authorized administrator record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public chat directory profile for a user without PII such as email or phone.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "avatar_url": { "type": "string", "maxLength": 1000 },
+        "about": { "type": "string", "maxLength": 140 },
+        "banned": { "type": "boolean" },
+        "deleted": { "type": "boolean" },
+        "last_seen": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "avatar_url", "about", "banned", "deleted", "last_seen", "createdAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private user PII and moderation metadata accessible only to the owner or an admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "banReason": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "banReason", "createdAt"]
+    },
+    "AdminNotification": {
+      "title": "AdminNotification",
+      "description": "New user signup alert readable and manageable exclusively by verified admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["new_user"] },
+        "userUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "userEmail": { "type": "string", "maxLength": 160 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "type", "userUid", "username", "userEmail", "read", "createdAt"]
+    },
+    "StatusUpdate": {
+      "title": "StatusUpdate",
+      "description": "User status story update (text card or image) displayed in the Stories strip and Updates tab.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "userAvatar": { "type": "string", "maxLength": 1000 },
+        "kind": { "type": "string", "enum": ["text", "image"] },
+        "text": { "type": "string", "maxLength": 280 },
+        "bgColor": { "type": "string", "maxLength": 32 },
+        "media_url": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "username", "userAvatar", "kind", "text", "bgColor", "media_url", "createdAt"]
+    },
+    "CallLog": {
+      "title": "CallLog",
+      "description": "Voice, video, or group call log entry visible to participants and admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "callerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "callerName": { "type": "string", "maxLength": 40 },
+        "callerAvatar": { "type": "string", "maxLength": 1000 },
+        "calleeUid": { "type": "string", "maxLength": 128 },
+        "calleeName": { "type": "string", "maxLength": 60 },
+        "calleeAvatar": { "type": "string", "maxLength": 1000 },
+        "conversationId": { "type": "string", "maxLength": 128 },
+        "callType": { "type": "string", "enum": ["voice", "video", "group"] },
+        "status": { "type": "string", "enum": ["ringing", "accepted", "declined", "ended", "missed"] },
+        "offer": { "type": "string", "maxLength": 16000 },
+        "answer": { "type": "string", "maxLength": 16000 },
+        "endedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "callerUid", "callerName", "callerAvatar", "calleeUid", "calleeName", "calleeAvatar", "conversationId", "callType", "createdAt"]
+    },
+    "CallCandidate": {
+      "title": "CallCandidate",
+      "description": "WebRTC ICE candidate exchanged between caller and callee during a call session.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["caller", "callee"] },
+        "candidate": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "senderUid", "role", "candidate", "createdAt"]
+    },
+    "GroupInvite": {
+      "title": "GroupInvite",
+      "description": "Revocable shareable invite link preview record keyed by high-entropy invite token.",
+      "type": "object",
+      "properties": {
+        "token": { "type": "string", "minLength": 12, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "conversationId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "groupName": { "type": "string", "maxLength": 60 },
+        "groupDescription": { "type": "string", "maxLength": 240 },
+        "groupAvatar": { "type": "string", "maxLength": 1000 },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "enabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["token", "conversationId", "groupName", "groupDescription", "groupAvatar", "createdBy", "enabled", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct message or group conversation header with bounded memberIds, admin controls, invite settings, and pinned message metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "is_group": { "type": "boolean" },
+        "name": { "type": "string", "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 240 },
+        "avatar_url": { "type": "string", "maxLength": 1000 },
+        "created_by": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberIds": { "type": "array", "description": "Bounded array of participant UIDs (max 50)." },
+        "adminIds": { "type": "array", "description": "Bounded array of group admin UIDs (max 50)." },
+        "onlyAdminsSend": { "type": "boolean" },
+        "onlyAdminsEditInfo": { "type": "boolean" },
+        "inviteEnabled": { "type": "boolean" },
+        "inviteToken": { "type": "string", "maxLength": 64 },
+        "pinnedMessageId": { "type": "string", "maxLength": 128 },
+        "pinnedMessageText": { "type": "string", "maxLength": 200 },
+        "last_message_text": { "type": "string", "maxLength": 200 },
+        "last_message_sender": { "type": "string", "maxLength": 128 },
+        "last_message_at": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "is_group", "name", "created_by", "memberIds", "last_message_text", "last_message_sender", "last_message_at", "createdAt"]
+    },
+    "ConversationMember": {
+      "title": "ConversationMember",
+      "description": "Per-user membership, role, optional invite token used to join, and read cursor inside a conversation.",
+      "type": "object",
+      "properties": {
+        "user_id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "conversation_id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["admin", "member"] },
+        "last_read": { "type": "string", "format": "date-time" },
+        "joinedViaInvite": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["user_id", "conversation_id", "role", "last_read"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Individual chat message stored inside a conversation subcollection with optional audio voice notes, edits, forwarding flag, and emoji reactions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "conversation_id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sender_id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sender_name": { "type": "string", "maxLength": 40 },
+        "kind": { "type": "string", "enum": ["text", "image", "video", "file", "sticker", "audio"] },
+        "body": { "type": "string", "maxLength": 4000 },
+        "media_url": { "type": "string", "maxLength": 2000 },
+        "reply_to": { "type": "string", "maxLength": 128 },
+        "mentions": { "type": "array", "description": "Bounded array of mentioned UIDs (max 10)." },
+        "edited": { "type": "boolean" },
+        "edited_at": { "type": "string", "format": "date-time" },
+        "forwarded": { "type": "boolean" },
+        "reactions": { "type": "object", "description": "Bounded map of emoji reaction -> array of UIDs (max 10 keys)." },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "conversation_id", "sender_id", "sender_name", "kind", "body", "media_url", "reply_to", "mentions", "created_at"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminEntry" },
+      "description": "Authoritative admin UID registry."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public chat user profiles with moderation flags controlled strictly by admins."
+    },
+    "/user_private/{uid}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Isolated user PII (email) and moderation notes."
+    },
+    "/admin_notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/AdminNotification" },
+      "description": "Private new-account notifications strictly readable by verified admins."
+    },
+    "/statuses/{statusId}": {
+      "schema": { "$ref": "#/entities/StatusUpdate" },
+      "description": "User status stories (text/photo) visible to signed-in users."
+    },
+    "/calls/{callId}": {
+      "schema": { "$ref": "#/entities/CallLog" },
+      "description": "Call log entries visible only to caller, callee, and admins."
+    },
+    "/group_invites/{token}": {
+      "schema": { "$ref": "#/entities/GroupInvite" },
+      "description": "Revocable shareable group invite previews keyed by high-entropy token."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Direct and group chat conversation headers."
+    },
+    "/conversations/{conversationId}/members/{memberUid}": {
+      "schema": { "$ref": "#/entities/ConversationMember" },
+      "description": "Per-member role, optional invite join proof, and last_read cursor."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Chat messages belonging to a conversation, including audio voice notes."
+    }
+  }
+}

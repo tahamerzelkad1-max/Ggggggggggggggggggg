@@ -1,0 +1,8 @@
+{
+	"appId": "com.whatschat.app",
+	"appName": "WhatsChat",
+	"webDir": "dist",
+	"android": {
+		"allowMixedContent": true
+	}
+}

@@ -1,0 +1,36 @@
+
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["vite/client", "vite-plugin-pwa/client"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true
+  },
+  "include": [
+    "App.tsx",
+    "AdminPanel.tsx",
+    "DriveModal.tsx",
+    "GroupSettingsModal.tsx",
+    "JoinInviteModal.tsx",
+    "AudioBubble.tsx",
+    "StatusModal.tsx",
+    "CallModal.tsx",
+    "icons.tsx",
+    "ErrorBoundary.tsx",
+    "PWAInstall.tsx",
+    "drive.ts",
+    "firebase.ts",
+    "main.tsx",
+    "lib.ts",
+    "server.ts",
+    "vite.config.ts"
+  ]
+}
